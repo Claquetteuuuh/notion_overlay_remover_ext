@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Supprime notion Overlays",
+  "version": "1.0",
+  "description": "Supprime automatiquement les overlays gênants sur notion",
+  "content_scripts": [
+    {
+      "matches": ["*://notion.so/*", "*://*.notion.so/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
