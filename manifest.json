@@ -1,13 +1,19 @@
 {
   "manifest_version": 3,
-  "name": "Supprime notion Overlays",
+  "name": "Bloque Requêtes Notion",
   "version": "1.0",
-  "description": "Supprime automatiquement les overlays gênants sur notion",
-  "content_scripts": [
-    {
-      "matches": ["*://notion.so/*", "*://*.notion.so/*"],
-      "js": ["content.js"],
-      "run_at": "document_idle"
-    }
-  ]
+  "description": "Bloque les requêtes au niveau réseau",
+  "permissions": [
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "*://www.notion.so/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [{
+      "id": "ruleset_1",
+      "enabled": true,
+      "path": "rules.json"
+    }]
+  }
 }
